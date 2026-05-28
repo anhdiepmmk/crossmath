@@ -1,0 +1,164 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen { display: none; flex-direction: column; align-items: center; min-height: 100vh; padding: 20px; }
+.screen.active { display: flex; }
+
+/* Level Select */
+.screen-header { width: 100%; max-width: 500px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.screen-header h1 { font-size: 2rem; }
+
+.level-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    max-width: 400px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.level-btn {
+    aspect-ratio: 1;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border: 2px solid var(--btn-bg);
+    background: var(--surface);
+    color: var(--btn-bg);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+.level-btn:hover { background: var(--btn-bg); color: var(--btn-text); }
+.level-btn.completed::after { content: '⭐'; position: absolute; top: 2px; right: 4px; font-size: 0.6rem; }
+
+.endless-btn {
+    width: 100%; max-width: 400px; padding: 16px; font-size: 1.2rem; font-weight: bold;
+    background: var(--btn-bg); color: var(--btn-text); border: none; border-radius: var(--radius);
+    cursor: pointer; transition: all 0.2s;
+}
+.endless-btn:hover { background: var(--btn-hover); }
+
+/* Game Header */
+.game-header {
+    width: 100%; max-width: 600px; display: flex; align-items: center; gap: 10px;
+    padding: 10px; background: var(--header-bg); border-radius: var(--radius);
+    box-shadow: var(--shadow); margin-bottom: 15px; flex-wrap: wrap;
+}
+#level-title { font-weight: bold; font-size: 1.1rem; }
+#mistakes-display { color: var(--text-secondary); font-size: 0.9rem; }
+#timer-display { margin-left: auto; font-weight: bold; font-variant-numeric: tabular-nums; }
+
+.icon-btn {
+    background: none; border: none; font-size: 1.4rem; cursor: pointer; padding: 5px;
+    color: var(--text); position: relative;
+}
+#hint-count {
+    position: absolute; top: -2px; right: -4px; font-size: 0.6rem;
+    background: var(--btn-bg); color: var(--btn-text); border-radius: 50%;
+    width: 16px; height: 16px; display: flex; align-items: center; justify-content: center;
+}
+
+/* Grid */
+#grid-container {
+    display: grid;
+    gap: 1px;
+    margin-bottom: 20px;
+    background: transparent;
+    max-width: 95vw;
+}
+
+.grid-cell {
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: bold;
+    border: 2px solid var(--cell-border);
+    transition: all 0.2s;
+}
+.grid-cell.type-number { background: var(--cell-number); }
+.grid-cell.type-operator { background: var(--cell-operator); font-size: 1.1rem; }
+.grid-cell.type-equals { background: var(--cell-operator); }
+.grid-cell.type-blank {
+    background: var(--cell-blank); cursor: pointer;
+    border-style: dashed;
+}
+.grid-cell.type-blank.drag-over { background: var(--tile-selected); border-style: solid; }
+.grid-cell.type-blank.has-value { border-style: solid; background: var(--cell-number); }
+.grid-cell.type-blank.locked { background: var(--cell-correct); cursor: default; }
+.grid-cell.type-blank.hinted { border-color: var(--cell-hint); background: var(--cell-hint); }
+.grid-cell.type-empty { border: none; background: transparent; }
+.grid-cell.flash-correct { animation: flashCorrect 0.5s; }
+.grid-cell.flash-wrong { animation: flashWrong 0.5s; }
+.grid-cell.shake { animation: shake 0.4s; }
+
+/* Tile Pool */
+#tile-pool {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    max-width: 600px; width: 100%; padding: 15px;
+    background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+
+.tile {
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: bold;
+    background: var(--tile-bg); color: var(--tile-text);
+    border: 2px solid var(--tile-border); border-radius: var(--radius);
+    cursor: grab; user-select: none; transition: all 0.2s;
+}
+.tile:active { cursor: grabbing; }
+.tile.selected { transform: scale(1.1); box-shadow: 0 0 10px var(--tile-border); background: var(--tile-selected); }
+.tile.dragging { opacity: 0.5; }
+
+/* Modals */
+.modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--modal-bg); z-index: 100; }
+.modal.hidden { display: none; }
+.modal-content {
+    background: var(--modal-surface); padding: 30px; border-radius: var(--radius);
+    text-align: center; max-width: 350px; width: 90%; box-shadow: var(--shadow);
+}
+.modal-content h2 { margin-bottom: 15px; }
+.modal-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+.btn {
+    padding: 10px 20px; font-size: 1rem; border: none; border-radius: var(--radius);
+    background: var(--btn-bg); color: var(--btn-text); cursor: pointer; transition: all 0.2s;
+}
+.btn:hover { background: var(--btn-hover); }
+
+.theme-selector { margin: 20px 0; }
+.theme-options { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+.theme-btn {
+    padding: 8px 14px; border: 2px solid var(--btn-bg); background: var(--surface);
+    color: var(--text); border-radius: var(--radius); cursor: pointer; font-size: 0.85rem;
+}
+.theme-btn.active { background: var(--btn-bg); color: var(--btn-text); }
+
+#win-stars { font-size: 2rem; margin: 10px 0; }
+
+/* Animations */
+@keyframes flashCorrect { 0%,100% { background: var(--cell-correct); } 50% { background: #66BB6A; } }
+@keyframes flashWrong { 0%,100% { background: var(--cell-wrong); } 50% { background: #E53935; } }
+@keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes dropIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.tile-drop { animation: dropIn 0.3s ease-out; }
+
+/* Responsive */
+@media (max-width: 480px) {
+    .grid-cell { width: 34px; height: 34px; font-size: 0.75rem; }
+    .tile { width: 40px; height: 40px; font-size: 0.85rem; }
+    .game-header { font-size: 0.85rem; gap: 6px; }
+    #level-title { font-size: 0.95rem; }
+}
+@media (min-width: 768px) {
+    .grid-cell { width: 50px; height: 50px; font-size: 1rem; }
+    .tile { width: 54px; height: 54px; font-size: 1.1rem; }
+}

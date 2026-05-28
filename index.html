@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="classic">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4a90d9">
+    <title>CrossMath</title>
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Level Select Screen -->
+    <section id="level-select" class="screen active">
+        <div class="screen-header">
+            <h1>CrossMath</h1>
+            <button id="settings-btn" class="icon-btn" aria-label="Settings">⚙</button>
+        </div>
+        <div class="level-grid">
+            <button class="level-btn" data-level="1">1</button>
+            <button class="level-btn" data-level="2">2</button>
+            <button class="level-btn" data-level="3">3</button>
+            <button class="level-btn" data-level="4">4</button>
+            <button class="level-btn" data-level="5">5</button>
+            <button class="level-btn" data-level="6">6</button>
+            <button class="level-btn" data-level="7">7</button>
+            <button class="level-btn" data-level="8">8</button>
+            <button class="level-btn" data-level="9">9</button>
+            <button class="level-btn" data-level="10">10</button>
+        </div>
+        <button id="endless-btn" class="endless-btn" data-level="endless">∞ Endless Mode</button>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="game-screen" class="screen">
+        <div class="game-header">
+            <button id="back-btn" class="icon-btn" aria-label="Back">←</button>
+            <button id="reset-btn" class="icon-btn" aria-label="Reset">↺</button>
+            <span id="level-title">LEVEL 1</span>
+            <span id="mistakes-display">Mistakes: 0/3</span>
+            <span id="timer-display">00:00</span>
+            <button id="hint-btn" class="icon-btn" aria-label="Hint">💡<span id="hint-count">3</span></button>
+        </div>
+        <div id="grid-container"></div>
+        <div id="tile-pool"></div>
+    </section>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Settings</h2>
+            <div class="theme-selector">
+                <h3>Theme</h3>
+                <div class="theme-options">
+                    <button class="theme-btn active" data-theme="classic">🎨 Classic</button>
+                    <button class="theme-btn" data-theme="neon">💜 Neon</button>
+                    <button class="theme-btn" data-theme="nature">🌿 Nature</button>
+                </div>
+            </div>
+            <button id="settings-close" class="btn">Close</button>
+        </div>
+    </div>
+
+    <!-- Win Modal -->
+    <div id="win-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>🎉 Level Complete!</h2>
+            <div id="win-stars"></div>
+            <p id="win-time"></p>
+            <div class="modal-buttons">
+                <button id="win-next" class="btn">Next Level</button>
+                <button id="win-replay" class="btn">Replay</button>
+                <button id="win-menu" class="btn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over Modal -->
+    <div id="gameover-modal" class="modal hidden">
+        <div class="modal-content">
+            <h2>😞 Game Over</h2>
+            <p>Too many mistakes!</p>
+            <div class="modal-buttons">
+                <button id="gameover-retry" class="btn">Retry</button>
+                <button id="gameover-menu" class="btn">Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/puzzles.js"></script>
+    <script src="js/generator/expression.js"></script>
+    <script src="js/generator/number-factory.js"></script>
+    <script src="js/generator/operator-factory.js"></script>
+    <script src="js/generator/expression-map.js"></script>
+    <script src="js/generator/expression-resolver.js"></script>
+    <script src="js/generator/crossmath.js"></script>
+    <script src="js/grid.js"></script>
+    <script src="js/dragdrop.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/timer.js"></script>
+    <script src="js/hints.js"></script>
+    <script src="js/themes.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
